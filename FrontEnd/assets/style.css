@@ -90,6 +90,7 @@ video {
   font-size: 100%;
   font: inherit;
   vertical-align: baseline;
+  max-width: 1440px;
 }
 /* HTML5 display-role reset for older browsers */
 article,
@@ -129,16 +130,22 @@ table {
 }
 /** end reset css**/
 body {
-  max-width: 1140px;
-  margin: auto;
   font-family: "Work Sans";
   font-size: 14px;
   background-color: rgba(255, 254, 248, 1);
 }
 header {
+  max-width: 1140px;
+  width: 100%;
+
   display: flex;
   justify-content: space-between;
-  margin: 50px 0;
+  margin: 50px auto;
+}
+main {
+  max-width: 1140px;
+  width: 100%;
+  margin: auto;
 }
 section {
   margin: 50px 0;
@@ -295,23 +302,34 @@ a:hover {
 }
 
 footer nav ul {
-  display: flex;
   justify-content: flex-end;
-  margin: 2em;
+  padding: 18px;
   background-color: rgba(255, 255, 255, 1);
 }
 
 /* Page login */
 .body-login {
-  min-height: 100vh; /* viewport height correspond à 100% de la hauteur visible de l'écran*/
-  display: grid;
-  grid-template-rows: auto 1fr auto; /* 1ère ligne s'ajuste, le main 1fr prend tout l'espace puis 3ème ligne footer s'ajuste */
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh; /* viewport height correspond à 100% de la hauteur visible de l'écran*/
 }
 
 .main-login {
   margin-top: 90px;
+  flex-grow: 1;
 }
 
 .login-li {
   font-weight: 900;
+}
+
+#errorMessage {
+  color: red;
+  font-weight: 700;
+  font-size: 16px;
+  padding-bottom: 20px;
+}
+
+body[data-status="logged"] {
+  background-color: red;
 }

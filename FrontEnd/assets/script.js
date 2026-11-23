@@ -64,3 +64,15 @@ const button = document.querySelectorAll(".filter-btn").forEach((button) => {
     generateProjects(projectsFiltered);
   });
 });
+
+const isLogged = Boolean(window.localStorage.getItem("token"));
+
+const logout = () => {
+  window.localStorage.removeItem("token");
+};
+
+if (isLogged) {
+  console.log("test");
+
+  document.querySelector(`body`).dataset.status = "logged";
+}
