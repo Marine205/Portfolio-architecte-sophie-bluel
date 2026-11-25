@@ -15,13 +15,18 @@
     <script type="module" src="./assets/script.js" defer></script>
   </head>
   <body>
+    <div class="headband">
+      <img src="assets/icons/pen-to-square-_white.svg" alt="modifier" />
+      <p>Mode édition</p>
+    </div>
     <header>
       <h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
       <nav>
         <ul>
           <li>projets</li>
           <li>contact</li>
-          <li><a href="login.html">login</a></li>
+          <li class="login"><a href="login.html">login</a></li>
+          <li class="logout">logout</li>
           <li><img src="./assets/icons/instagram.png" alt="Instagram" /></li>
         </ul>
       </nav>
@@ -50,7 +55,13 @@
         </article>
       </section>
       <section id="portfolio">
-        <h2>Mes Projets</h2>
+        <div class="edit-mode">
+          <h2>Mes Projets</h2>
+          <span
+            ><img src="assets/icons/pen-to-square_black.svg" alt="modifier" />
+            <p>modifier</p></span
+          >
+        </div>
         <div class="filters">
           <button class="filter-btn" data-filter="all">Tous</button>
         </div>

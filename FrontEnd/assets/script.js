@@ -65,14 +65,31 @@ const button = document.querySelectorAll(".filter-btn").forEach((button) => {
   });
 });
 
+//rendre la page active lorsque l'utilisateur est connecté//
 const isLogged = Boolean(window.localStorage.getItem("token"));
 
+//Fonction de déconnexion//
 const logout = () => {
   window.localStorage.removeItem("token");
+  //actualiser la page//
+  window.location.reload();
 };
 
-if (isLogged) {
-  console.log("test");
+//ajout du listener sur le menu logout//
+function ajoutListenerLogout() {
+  const logoutBtn = document.querySelector(".logout");
 
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", logout);
+  }
+}
+//contrôle de la connexion grâce à une condition//
+if (isLogged) {
+  //active le mode édition//
   document.querySelector(`body`).dataset.status = "logged";
+  //Appel du listener logout//
+  ajoutListenerLogout();
+} else {
+  //mode visiteur//
+  document.body.dataset.status = "guest";
 }
