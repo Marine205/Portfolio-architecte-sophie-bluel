@@ -1,9 +1,31 @@
+# Exemple commenté pour l'extension REST Client de VS Code.
+# Chaque ligne commençant par # est un commentaire ; REST Client ne l'envoie pas.
+# ### sépare deux requêtes et affiche un lien « Send Request » pour chacune.
+# Le serveur doit être démarré. Avec Docker, publier le port 5678 sur l'hôte.
+# Copier ce fichier vers api-tests.local.http avant de saisir des identifiants :
+# les fichiers *.local.http sont ignorés par Git.
+# Exécuter les blocs dans l'ordre, surtout connexion → ajout → suppression.
+# Dans la réponse à droite : statut HTTP, en-têtes, ligne vide, puis body éventuel.
+
+# @baseUrl évite de répéter l'adresse de l'API ; {{baseUrl}} insère sa valeur.
 @baseUrl = http://localhost:5678/api
 
-### 1. Vérifier les projets présents
+### 1. Lire les catégories
+# GET demande des données sans les modifier. /categories est une route publique.
+# Aucun body n'est envoyé. La réponse attendue est 200 avec une liste JSON.
+# L'id d'une catégorie de cette liste servira pour la création du projet test.
+GET {{baseUrl}}/categories
+
+### 2. Lire les projets avant modification
+# /works renvoie les projets existants ; noter leur nombre avant l'ajout.
+# Ici encore, pas de body dans la requête ; la réponse 200 contient une liste.
 GET {{baseUrl}}/works
 
-### 2. Se connecter
+### 3. Se connecter avec un compte de test
+# POST envoie des données. Le nom « login » permet de réutiliser sa réponse.
+# Content-Type indique que le body envoyé après la ligne vide est du JSON.
+# Remplacer les deux valeurs ci-dessous dans la copie locale, jamais dans Git.
+# Une réponse 200 contient notamment un champ token ; une erreur peut donner 401.
 # @name login
 POST {{baseUrl}}/users/login
 Content-Type: application/json
@@ -13,27 +35,50 @@ Content-Type: application/json
   "password": "S0phie"
 }
 
-### 3. Ajouter un projet de test
+### 4. Créer uniquement un projet de test
+# Le nom « create » permettra de reprendre l'id de la réponse de création.
+# Authorization: Bearer transmet le token du body de la réponse « login ».
+# La syntaxe $.token vise la propriété token à la racine du JSON reçu.
+# Content-Type multipart/form-data annonce plusieurs champs et leur boundary.
+# Chaque délimiteur du body commence par -- suivi du même boundary.
+# Content-Disposition name indique le nom exact du champ attendu par l'API :
+# title = titre, category = id de catégorie, image = fichier image.
+# Les lignes vides séparent en-têtes et valeurs dans chaque partie multipart.
+# < lit le fichier PNG depuis le poste qui exécute VS Code, chemin relatif à ce
+# fichier .http ; ce fichier n'a pas besoin d'être dans le conteneur Docker.
+# Le dernier délimiteur finit par -- pour fermer le formulaire multipart.
+# Attendu : 201 avec un body JSON contenant l'id du nouveau projet.
+# Ne pas ajouter de commentaires au milieu du body multipart : ils seraient
+# transmis comme des données et pourraient rendre la requête invalide.
 # @name create
 POST {{baseUrl}}/works
 Authorization: Bearer {{login.response.body.$.token}}
-Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Type: multipart/form-data; boundary=----SophieBluelTestBoundary
 
-------WebKitFormBoundary7MA4YWxkTrZu0gW
+------SophieBluelTestBoundary
 Content-Disposition: form-data; name="title"
 
-Projet de test
-------WebKitFormBoundary7MA4YWxkTrZu0gW
+Projet de test REST Client
+------SophieBluelTestBoundary
 Content-Disposition: form-data; name="category"
 
 1
-------WebKitFormBoundary7MA4YWxkTrZu0gW
+------SophieBluelTestBoundary
 Content-Disposition: form-data; name="image"; filename="test.png"
 Content-Type: image/png
 
-< ./test.png
-------WebKitFormBoundary7MA4YWxkTrZu0gW--
+< ./FrontEnd/assets/images/abajour-tahina.png
+------SophieBluelTestBoundary--
 
-### 4. Supprimer le projet de test créé à l’étape 3
+### 5. Supprimer seulement le projet créé à l'étape 4
+# {{create.response.body.$.id}} lit l'id dans le body JSON de la réponse « create ».
+# Le même token autorise DELETE. Cette requête n'envoie aucun body.
+# Attendu : 204 No Content ; cette réponse n'a pas de body non plus.
+# Relancer l'ajout avant de relancer cette suppression, sinon l'id n'existe plus.
 DELETE {{baseUrl}}/works/{{create.response.body.$.id}}
 Authorization: Bearer {{login.response.body.$.token}}
+
+### 6. Vérifier la liste après suppression
+# Attendu : 200 et le même nombre de projets qu'à l'étape 2.
+# Comparer aussi le titre ou l'id : le projet de test doit être absent.
+GET {{baseUrl}}/works
