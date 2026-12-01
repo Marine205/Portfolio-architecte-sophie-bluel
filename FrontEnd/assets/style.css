@@ -382,7 +382,7 @@ body[data-status="logged"] {
     justify-content: center;
     align-items: baseline;
     margin-bottom: 50px;
-    span {
+    div {
       display: flex;
       align-items: flex-end;
       gap: 5px;
@@ -421,8 +421,6 @@ body[data-status="logged"] {
     width: 630px;
     height: 688px;
     border-radius: 10px;
-    top: 660px;
-    left: 405px;
     background-color: rgba(255, 255, 255, 1);
     display: none;
     flex-direction: column;
@@ -500,20 +498,20 @@ body[data-status="logged"] {
   }
 }
 
-dialog[data-current-page="list"] {
-  div[data-page="list"] {
-    display: flex;
-  }
-  div[data-page="form"] {
-    display: none;
-  }
+/* Masquer les deux fenêtres par défaut */
+.modal .modal-wrapper {
+  display: none;
 }
 
-dialog[data-current-page="form"] {
-  div[data-page="list"] {
-    display: none;
-  }
-  div [data-page="form"] {
-    display: flex;
-  }
+/* Afficher la liste */
+.modal[data-current-page="list"] .modal-wrapper[data-page="list"] {
+  display: flex;
+}
+
+/* Afficher le formulaire */
+.modal[data-current-page="form"] .modal-wrapper[data-page="form"] {
+  display: flex;
+}
+.modal[aria-hidden="true"] {
+  display: none;
 }

@@ -1,31 +1,42 @@
 let modal = null;
+let previousFocus = null;
 
 //récupération de la modale//
 const openModal = function (e) {
   console.log("test");
 
   e.preventDefault();
-
-  const target = document.querySelector(e.target.getAttribute(`href`));
+  //récupérer la modale//
+  const target = document.querySelector(e.currentTarget.getAttribute(`href`));
+  //mémorise l'élément qui possède le focus//
+  previousFocus = document.activeElement;
   //afficher la boîte modale//
   target.style.display = null;
   //suppression de l'élément pour le remttre en "visible"//
   target.removeAttribute("aria-hidden");
   target.setAttribute("aria-modal", true);
   modal = target;
-
+  //ajout du listener pour fermer la modale//
   modal.addEventListener(`click`, closeModal);
-  modal.querySelector(`.js-close-modal`).addEventListener(`click`, closeModal);
-  modal.querySelector(`.js-stop-modal`).addEventListener(`click`, stopPropagation);
+  //ajout lsitener sur les boutons fermer//
+  modal.querySelectorAll(`.js-close-modal`).forEach((button) => {
+    button.addEventListener(`click`, closeModal);
+  });
+  //empêcher la fermeture quand on clique dans les fenêtres//
+  modal.querySelectorAll(`.js-stop-modal`).forEach((wrapper) => {
+    wrapper.addEventListener(`click`, stopPropagation);
+  });
 };
 
 const closeModal = function (e) {
   if (modal === null) return;
   e.preventDefault();
+  //retire le focus de la modale//
+  modal.blur();
+  //ferme la modal//
   modal.style.display = "none";
-  //suppression de l'élément pour le remttre en "visible"//
+  //suppression de l'élément pour le remttre en "invisible"//
   modal.setAttribute(`aria-hidden`, true);
-  //
   modal.removeAttribute(`aria-modal`);
 
   modal = null;
@@ -77,3 +88,21 @@ function generateModalProjects(projects) {
 }
 // Premier affichage de la modale//
 generateModalProjects(projects);
+
+//bascule liste vers formulaire//
+
+//passer à la fenêtre du formulaire//
+const AddProjectsBtn = document.querySelector("#add-projects");
+//ajout du listener sur le bouton//
+AddProjectsBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  document.querySelector("#modal1").dataset.currentPage = "form";
+});
+
+//revenir à la galerie//
+const returnBtn = document.querySelector(".return-modal");
+//ajout du listener sur la flèche//
+returnBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  document.querySelector("#modal1").dataset.currentPage = "list";
+});

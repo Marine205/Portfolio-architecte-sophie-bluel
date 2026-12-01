@@ -58,55 +58,62 @@
       <section id="portfolio">
         <div class="edit-mode">
           <h2>Mes Projets</h2>
-          <div><img src="assets/icons/pen-to-square_black.svg" alt="modifier">
+          <div>
+            <img src="assets/icons/pen-to-square_black.svg" alt="modifier" />
             <p><a href="#modal1" class="js-modal">modifier</a></p>
+          </div>
         </div>
-          <dialog
-            id="modal1"
-            
-            class="modal"
-            aria-labelledby="titlemodal"
-            data-current-page="list"
-            aria-hidden="true"
-          >
-            <div class="modal-wrapper js-stop-modal" data-page="list">
-                <button class="js-close-modal" title="Fermer la boîte modale">
-                  <img src="assets/icons/xmark.png" alt="Fermer" >
-                </button>
-                <div class="content-modal">
-                <h3 class="titlemodal1">Galerie photo</h3>
-                <div class="gallery-view"></div>
-                <hr class="grey-line">
-                <button type="button" id="add-projects">Ajouter une photo</button>
-                </div>
-              </div>
-              <div class="modal-wrapper js-stop-modal" data-page="form">
-               <button class="js-close-modal" title="Fermer la boîte modale">
-                  <img src="assets/icons/xmark.png" alt="Fermer" >
-                </button>
-                <button class="return-modal"><img src="assets/icons/arrow-left.png" href="#modal1" aria="revient sur la galerie"></button>
-                <div class="content-modal2">
-                <h3 class="titlemodal2">Ajout photo</h3>
-                <div id="upload-form" class="modal2-form">
-                  <form action="/upload" method="POST" enctype="multipart/form-data">
-                    <div class="upload-zone">
-                      <img src="assets/icons/picture-svgrepo-com 1.png" />
-                      <label for="img">+ Ajouter photo</label>
-                      <input type="file" name="img" id="img" accept="image/*" />
-                      <p>jpg, png : 4mo max</p>
-                    </div> 
-                    <label for="title">Titre</label>
-                    <input type="text" name="title" id="title" />
-                    <label for="category">Catégorie</label>
-                    <input type="text" name="category" id="category" />
-                  </form>
-                </div>
-                <hr class="grey-line">
-                <button type="submit" onclick="fermerModal()">Valider</button>
-                </div>
-              </div>
+        <dialog
+          id="modal1"
+          class="modal"
+          aria-labelledby="titlemodal"
+          data-current-page="list"
+          aria-hidden="true"
+        >
+          <div class="modal-wrapper js-stop-modal" data-page="list">
+            <button type="button" class="js-close-modal" title="Fermer la boîte modale">
+              <img src="assets/icons/xmark.png" alt="Fermer" />
+            </button>
+            <div class="content-modal">
+              <h3 id="titlemodal" class="titlemodal1">Galerie photo</h3>
+              <div class="gallery-view"></div>
+              <hr class="grey-line" />
+              <button type="button" class="add-projects" id="add-projects">
+                Ajouter une photo
+              </button>
             </div>
-          </dialog>
+          </div>
+
+          <div class="modal-wrapper js-stop-modal modal2" data-page="form">
+            <div class="close-return-btn">
+              <button type="button" class="js-close-modal" title="Fermer la boîte modale">
+                <img src="assets/icons/xmark.png" alt="Fermer" />
+              </button>
+              <button type="button" class="return-modal" aria-label="Retour à la galerie">
+                <img src="assets/icons/arrow-left.png" alt="Retour à la galerie" />
+              </button>
+            </div>
+            <div class="content-modal">
+              <h3 class="titlemodal">Ajout photo</h3>
+              <div id="upload-form" class="modal2-form">
+                <form action="/upload" method="POST" enctype="multipart/form-data">
+                  <div class="upload-zone">
+                    <img src="assets/icons/picture-svgrepo-com 1.png" />
+                    <label for="img">+ Ajouter photo</label>
+                    <input type="file" name="img" id="img" accept="image/*" />
+                    <p>jpg, png : 4mo max</p>
+                  </div>
+                  <label for="title">Titre</label>
+                  <input type="text" name="title" id="title" />
+                  <label for="category">Catégorie</label>
+                  <input type="text" name="category" id="category" />
+                </form>
+              </div>
+              <hr class="grey-line" />
+              <button type="submit" onclick="fermerModal()">Valider</button>
+            </div>
+          </div>
+        </dialog>
         <div class="filters">
           <button class="filter-btn" data-filter="all">Tous</button>
         </div>
