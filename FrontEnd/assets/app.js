@@ -72,13 +72,21 @@ function generateModalProjects(projects) {
   projects.forEach((project) => {
     const figureElement = document.createElement("figure");
     figureElement.setAttribute("data-category", project.categoryId);
+    figureElement.dataset.id = project.id;
     //image//
     const imageElement = document.createElement("img");
     imageElement.src = project.imageUrl;
+    imageElement.dataset.id = project.id;
+
     //icone poubelle//
     const deleteImage = document.createElement("img");
     deleteImage.src = "./assets/icons/bin.png";
     deleteImage.classList.add("delete-icon");
+
+    //Appel de la fonction de suppression//
+    deleteImage.addEventListener("click", () => {
+      deleteProject(project.id, figureElement);
+    });
 
     figureElement.appendChild(imageElement);
     figureElement.appendChild(deleteImage);
@@ -88,8 +96,6 @@ function generateModalProjects(projects) {
 }
 // Premier affichage de la modale//
 generateModalProjects(projects);
-
-//bascule liste vers formulaire//
 
 //passer à la fenêtre du formulaire//
 const AddProjectsBtn = document.querySelector("#add-projects");
@@ -106,3 +112,34 @@ returnBtn.addEventListener("click", (e) => {
   e.preventDefault();
   document.querySelector("#modal1").dataset.currentPage = "list";
 });
+
+// Fonction supprimant un projet de la modal et galerie principale//
+async function deleteProject(id, figureElement) {
+  const token = localStorage.getItem("token");
+
+  try {
+    //fonction fetch pour l'envoi de la requête au backend//
+    const response = await fetch(`http://localhost:5678/api/works/${id}`, {
+      method: "DELETE",
+      //permet d'envoyer le token si l'API exige une authentification pour supprimer un projet//
+      headers: { Authorization: "Bearer " + localStorage.getItem("token") },
+    });
+
+    if (!response.ok) {
+      throw new Error(`Erreur lors de la suppression : ${response.status}`);
+    }
+    //suppression dans la modale//
+    figureElement.remove();
+
+    //recherche du projet dans la galerie principale//
+    const galleryFigure = document.querySelector(`.gallery figure[data-id="${id}"]`);
+    //suppression du projet dans la galerie principale//
+    galleryFigure?.remove();
+
+    console.log("projet supprimé");
+  } catch (error) {
+    console.error("Erreur :", error);
+  }
+}
+
+deleteProject();

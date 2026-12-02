@@ -13,6 +13,8 @@ function generateProjects(projects) {
   projects.forEach((project) => {
     const figureElement = document.createElement("figure");
     figureElement.setAttribute("data-category", project.categoryId);
+    //ajout : aasociation ID API //
+    figureElement.dataset.id = project.id;
 
     const imageElement = document.createElement("img");
     imageElement.src = project.imageUrl;

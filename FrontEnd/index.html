@@ -89,7 +89,7 @@
               <button type="button" class="js-close-modal" title="Fermer la boîte modale">
                 <img src="assets/icons/xmark.png" alt="Fermer" />
               </button>
-              <button type="button" class="return-modal" aria-label="Retour à la galerie">
+              <button type="button" class="return-modal" title="Retour à la galerie">
                 <img src="assets/icons/arrow-left.png" alt="Retour à la galerie" />
               </button>
             </div>
@@ -98,19 +98,23 @@
               <div id="upload-form" class="modal2-form">
                 <form action="/upload" method="POST" enctype="multipart/form-data">
                   <div class="upload-zone">
-                    <img src="assets/icons/picture-svgrepo-com 1.png" />
+                    <img src="assets/icons/picture-svgrepo-com 1.png" alt="photo" id="preview" />
                     <label for="img">+ Ajouter photo</label>
                     <input type="file" name="img" id="img" accept="image/*" />
                     <p>jpg, png : 4mo max</p>
                   </div>
-                  <label for="title">Titre</label>
-                  <input type="text" name="title" id="title" />
-                  <label for="category">Catégorie</label>
-                  <input type="text" name="category" id="category" />
+                  <div class="info-zone">
+                    <label for="title">Titre</label>
+                    <input type="text" name="title" id="title" />
+                    <label for="category">Catégorie</label>
+                    <input type="text" name="category" id="category" />
+                  </div>
                 </form>
               </div>
               <hr class="grey-line" />
-              <button type="submit" onclick="fermerModal()">Valider</button>
+              <button type="submit" id="btnValider" disabled onclick="fermerModal()">
+                Valider
+              </button>
             </div>
           </div>
         </dialog>
