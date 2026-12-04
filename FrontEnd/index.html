@@ -72,7 +72,7 @@
         >
           <div class="modal-wrapper js-stop-modal" data-page="list">
             <button type="button" class="js-close-modal" title="Fermer la boîte modale">
-              <img src="assets/icons/xmark.png" alt="Fermer" />
+              <img src="assets/icons/xmark.svg" alt="Fermer" />
             </button>
             <div class="content-modal">
               <h3 id="titlemodal" class="titlemodal1">Galerie photo</h3>
@@ -87,34 +87,46 @@
           <div class="modal-wrapper js-stop-modal modal2" data-page="form">
             <div class="close-return-btn">
               <button type="button" class="js-close-modal" title="Fermer la boîte modale">
-                <img src="assets/icons/xmark.png" alt="Fermer" />
+                <img src="assets/icons/xmark.svg" alt="Fermer" />
               </button>
               <button type="button" class="return-modal" title="Retour à la galerie">
-                <img src="assets/icons/arrow-left.png" alt="Retour à la galerie" />
+                <img src="assets/icons/arrow-left.svg" alt="Retour à la galerie" />
               </button>
             </div>
             <div class="content-modal">
               <h3 class="titlemodal">Ajout photo</h3>
               <div id="upload-form" class="modal2-form">
-                <form action="/upload" method="POST" enctype="multipart/form-data">
+                <form
+                  name="uploadForm"
+                  action="/upload"
+                  method="POST"
+                  enctype="multipart/form-data"
+                >
                   <div class="upload-zone">
-                    <img src="assets/icons/picture-svgrepo-com 1.png" alt="photo" id="preview" />
-                    <label for="img">+ Ajouter photo</label>
-                    <input type="file" name="img" id="img" accept="image/*" />
-                    <p>jpg, png : 4mo max</p>
+                    <img
+                      src="assets/icons/picture-svgrepo-com 1.png"
+                      alt="preview image"
+                      id="previewImage"
+                    />
+                    <label for="imageInput" id="imageInputBtn">+ Ajouter photo</label>
+                    <input type="file" name="image" id="imageInput" accept="image/*" />
+                    <p id="imageInfo">jpg, png : 4mo max</p>
                   </div>
                   <div class="info-zone">
                     <label for="title">Titre</label>
-                    <input type="text" name="title" id="title" />
-                    <label for="category">Catégorie</label>
-                    <input type="text" name="category" id="category" />
+                    <input type="text" name="title" id="title" required />
+                    <div>
+                      <label for="category">Catégorie</label>
+                      <select id="category" name="category" required>
+                        <option value=""></option>
+                      </select>
+                    </div>
                   </div>
+                  <hr class="grey-line" />
+                  <button type="submit" id="submitBtn" disabled>Valider</button>
+                  <p id="output"></p>
                 </form>
               </div>
-              <hr class="grey-line" />
-              <button type="submit" id="btnValider" disabled onclick="fermerModal()">
-                Valider
-              </button>
             </div>
           </div>
         </dialog>

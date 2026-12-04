@@ -4,9 +4,12 @@ const reponse = await fetch("http://localhost:5678/api/works");
 const projects = await reponse.json();
 
 // Fonction qui génère les projets dans la galerie //
-function generateProjects(projects) {
+export function generateProjects(projects) {
   // Rattachement de nos balises au DOM //
   const divGallery = document.querySelector(".gallery");
+
+  // On vide la galerie avant de la régénérer//
+  divGallery.innerHTML = "";
 
   //boucle pour récupérér les projets et les afficher dans la galerie //
   //foreach une méthode pour des objets tableaux Array//
